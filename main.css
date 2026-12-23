@@ -1,0 +1,118 @@
+body {
+    background-color: aquamarine;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    margin: 30px auto;
+    width: min(95%, 680px);
+}
+
+audio {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.deck {
+    position: relative;
+    background-color: #355953;
+    border-radius: 12px;
+    margin: 20px 0;
+    aspect-ratio: 1.5;
+}
+
+.platter, .vinyl, .label {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.platter {
+    position: absolute;
+    width: 66%;
+    left: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+canvas {
+    position: absolute;
+    width: 100%;
+    inset: 0;
+}
+
+.vinyl {
+    width: 79%;
+    background: repeating-radial-gradient(#111 0 3px, #282828 4px);
+    animation: spin 1.8s linear infinite paused;
+}
+
+.playing .vinyl {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.label {
+    width: 35%;
+    background-color: #a78bfa;
+    background-image: var(--album-cover, none);
+    background-size: cover;
+    background-position: center;
+}
+
+.hole {
+    width: 9%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: black;
+}
+
+.arm {
+    position: absolute;
+    top: 20%;
+    left: 80%;
+    width: 2%;
+    height: 55%;
+    background: silver;
+    transform-origin: top;
+    transition: transform 0.6s;
+    pointer-events: none;
+}
+
+.arm::before, .arm::after {
+    content: "";
+    position: absolute;
+    background: #222;
+}
+
+.arm::before {
+    width: 500%;
+    aspect-ratio: 1;
+    left: -200%;
+    top: -9%;
+    border-radius: 50%;
+}
+
+.arm::after {
+    width: 240%;
+    height: 19%;
+    bottom: 0;
+    left: -70%;
+    border-bottom: 4px solid coral;
+}
+
+.playing .arm {
+    transform: rotate(var(--angle, 55deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vinyl { animation: none; }
+    .arm { transition: none; }
+}

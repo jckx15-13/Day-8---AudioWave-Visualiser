@@ -2,13 +2,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AudioWave Visualiser</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="main.css">
+    <title>Vinyl player</title>
 </head>
 <body>
-    <input type="file" id="audioFileInput" accept="audio/*">
-    <canvas id="Canvas" width="800" height="400"></canvas>
-    <audio id="audioPlayer" controls></audio>
+    <input type="file" id="file" accept="audio/*">
+    <audio id="audio" controls></audio>
+    <p>Click the record to play or pause.</p>
+
+    <div class="deck">
+        <button class="platter" id="play" aria-label="Play">
+            <canvas id="canvas" width="1000" height="1000"></canvas>
+            <span class="vinyl">
+                <span class="label"><span class="hole"></span></span>
+            </span>
+        </button>
+        <div class="arm"></div>
+    </div>
+
+    <p>
+        <label for="sensitivity">Sensitivity</label>
+        <input type="range" id="sensitivity" min="0" max="200" step="5" value="100">
+        <output id="sensitivityValue" for="sensitivity">100%</output>
+    </p>
+
+    <label><input type="checkbox" id="online"> Find missing artwork online</label>
+    <p><small>Searches MusicBrainz using the artist and title or filename. Images come from the Cover Art Archive.</small></p>
+    <p id="status" role="status"></p>
+
+    <script src="vendor/metadata.js"></script>
+    <script src="artwork.js"></script>
     <script src="script.js"></script>
 </body>
+<footer>
+    <p>VinylPlayer v1.0 by JCKX with debugging help from good ol' GPT</p>
+</footer>
 </html>
